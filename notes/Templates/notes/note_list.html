@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}All Sticky Notes{% endblock title %}
+
+{% block content %}
+    <h2 class="mb-4">My Notes</h2>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for note in notes %}
+        <div class="col">
+            <div class="card note-card h-100 p-3">
+                <div class="card-body">
+                    <!-- Title linked to the detail page -->
+                    <h5 class="card-title">
+                        <a href="{% url 'note_detail' note.pk %}" class="text-decoration-none text-dark">{{ note.title }}</a>
+                    </h5>
+                    <!-- Show a truncated version of the content -->
+                    <p class="card-text text-muted small">{{ note.content|truncatechars:120 }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pt-0 d-flex justify-content-between align-items-center">
+                    <span class="text-sm text-muted">Created: {{ note.created_at|date:"d M, Y" }}</span>
+                    <a href="{% url 'note_detail' note.pk %}" class="btn btn-sm btn-info text-white">View Note</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning" role="alert">
+                You haven't created any sticky notes yet. <a href="{% url 'note_form' %}" class="alert-link">Click here to create one!</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock content %}

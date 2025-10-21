@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Note: {{ note.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <!-- Adjusted column size to make the note card smaller -->
+    <div class="col-lg-6 col-md-8 col-sm-12">
+
+        <!-- Note Card Container (Adjusted to a neutral gray background) -->
+        <div class="card shadow-lg p-4 mb-4 note-card border-0">
+            <h1 class="card-title fw-bold display-5 mb-3">{{ note.title }}</h1>
+            
+            <!-- Metadata (Timestamps) - Uses 'small' class for smaller text -->
+            <div class="text-muted border-bottom pb-2 mb-4 small">
+                Created: {{ note.created_at|date:"d M, Y H:i" }} | 
+                Updated: {{ note.updated_at|date:"d M, Y H:i" }}
+            </div>
+
+            <!-- Full Content (Spacing Fix Applied) -->
+            <div class="note-content mb-5">
+                <!-- Added font-arial class for custom font -->
+                <p class="text-start fs-5 font-arial">
+                    <!-- The linebreaks filter converts newlines to proper <p> tags and <br> tags -->
+                    {{ note.content|linebreaks }}
+                </p>
+            </div>
+
+            <!-- Action Buttons - Updated to shades of gray -->
+            <div class="d-flex justify-content-start gap-3">
+                <a href="{% url 'note_form' note.pk %}" class="btn btn-secondary btn-lg shadow-sm">
+                    Edit Note
+                </a>
+                <a href="{% url 'note_delete' note.pk %}" class="btn btn-dark btn-lg shadow-sm">
+                    Delete Note
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

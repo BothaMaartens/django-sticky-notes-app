@@ -1,0 +1,81 @@
+/* --- Global Styles --- */
+body {
+    background-color: #f0f4f8; /* Very light blue/grey background */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header Styling */
+header {
+    border-bottom: 5px solid #007bff; /* Blue underline for visual separation */
+    padding-bottom: 10px !important;
+    margin-bottom: 30px !important;
+}
+
+/* --- Sticky Note Card Styling (note-card) --- */
+
+.note-card {
+    /* Classic yellow sticky note color */
+    background-color: #f7f790; 
+    border: 1px solid #eccf70;
+    /* Simulate a slight lift off the wall */
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15); 
+    border-radius: 5px;
+    padding: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Ensure cards have a fixed minimum height for consistent grid display */
+    min-height: 200px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.note-card:hover {
+    /* More pronounced shadow and lift on hover */
+    transform: translateY(-5px) rotate(-1deg); 
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+}
+
+.note-card .card-title {
+    font-weight: bold;
+    color: #333;
+    border-bottom: 2px dashed #ccc; /* Dashed line separator */
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.note-card .card-text {
+    
+    font-family: 'Arial', 'sans-serif'; 
+    color: #555;
+    flex-grow: 1;
+}
+
+/* --- Detail View Styling --- */
+.note-detail-card {
+    background-color: #f7f790;
+    border-left: 10px solid #eccf70;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.note-content {
+    font-family: 'Arial', 'sans-serif'; 
+    line-height: 1.6;
+    min-height: 250px; 
+    max-height: 250px; /* To keep the Sticky Note size Uniform */
+    overflow-y: auto; /* Adds a scrollbar if content exceeds max-height */
+    padding-right: 15px; /* Leaves space for the scrollbar */
+
+}
+
+/* Form Styling */
+.card-title a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Style for the Delete Confirmation Card (using bg-danger-subtle) */
+.bg-danger-subtle {
+    background-color: #fce8e8 !important; 
+    border-left: 8px solid #dc3545;
+}

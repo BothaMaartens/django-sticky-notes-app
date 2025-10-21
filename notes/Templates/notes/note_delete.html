@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Deletion{% endblock title %}
+
+{% block content %}
+    <div class="card p-5 shadow-lg bg-danger-subtle border-danger">
+        <h2 class="text-danger mb-4">Confirm Deletion</h2>
+        
+        <div class="alert alert-danger" role="alert">
+            <h4 class="alert-heading">Are you absolutely sure?</h4>
+            <p>You are about to permanently delete the note titled: <strong>"{{ note.title }}"</strong>.</p>
+            <p class="mb-0">This action cannot be undone.</p>
+        </div>
+        
+        <!-- The form submits to the same URL, triggering the deletion in NoteDeleteView -->
+        <form method="post" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg me-3">
+                Yes, Delete Permanently
+            </button>
+            <a href="{% url 'note_detail' note.pk %}" class="btn btn-secondary btn-lg">No, Go Back</a>
+        </form>
+    </div>
+{% endblock content %}
